@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Taller Completo: Movimiento Periódico</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- MathJax para renderizar todas las fórmulas con LaTeX -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root{
+      --accent:#004a99;
+      --accent-2:#0066cc;
+      --muted:#e9f1fb;
+      --card:#ffffff;
+      --bg:#f4f8ff;
+    }
+    html,body{height:100%;margin:0;padding:0;background:var(--bg);font-family: "Inter", Arial, sans-serif;color:#123;}
+    header{background:var(--accent);color:#fff;padding:24px 16px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,0.08);}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:6px 0 0 0;opacity:0.95}
+    nav.top{display:flex;justify-content:center;gap:10px;padding:12px;background:var(--accent-2);position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    nav.top button{background:transparent;border:1px solid rgba(255,255,255,0.14);color:white;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    nav.top button:hover{background: rgba(255,255,255,0.06)}
+    main{max-width:1100px;margin:22px auto;padding:0 18px 60px;}
+    section.card{background:var(--card);border-radius:12px;padding:20px;margin:18px 0;box-shadow:0 6px 18px rgba(16,40,80,0.06);}
+    h2{color:var(--accent);margin-top:0}
+    .local-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+    .local-nav button{background:var(--muted);border:1px solid var(--accent);padding:8px 14px;border-radius:20px;cursor:pointer}
+    .lead{color:#234;font-size:0.98rem;margin-bottom:8px}
+    p{margin:10px 0;line-height:1.55}
+    ul{margin:8px 0 12px 18px}
+    .example{background:#fbfdff;border-left:5px solid var(--accent);padding:12px;border-radius:8px;margin:12px 0}
+    .formula{display:block;background:#f2fbff;padding:10px;border-radius:8px;border:1px dashed #cfeaff;margin:10px 0}
+    .ejercicio{background:var(--muted);padding:12px;border-radius:8px;margin:12px 0;border:1px solid #d6e9ff}
+    input[type="text"]{padding:8px;border:1px solid #ccc;border-radius:6px;width:60%;max-width:360px}
+    .btn{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;margin-top:10px}
+    .btn.secondary{background:#e7f0ff;color:var(--accent);border:1px solid var(--accent)}
+    .resultado{margin-top:10px;font-weight:700}
+    .correcto{color:green}
+    .incorrecto{color:red}
+    footer{background:var(--accent);color:#fff;padding:18px;text-align:center;border-radius:0;margin-top:18px}
+    /* Banco preguntas */
+    .bank-section{margin-top:14px}
+    .question{background:#fbfcff;border:1px solid #e6eefc;padding:12px;border-radius:8px;margin:10px 0}
+    label.option{display:block;margin:6px 0;cursor:pointer}
+    /* responsive */
+    @media (max-width:720px){
+      input[type="text"]{width:100%}
+      .local-nav{gap:6px}
+      nav.top{overflow-x:auto;padding:10px 8px}
+      nav.top button{white-space:nowrap}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Taller Interactivo: Movimiento Periódico</h1>
+    <p>MCU · Movimiento Armónico Simple · Masa–Resorte · Péndulo — teoría, ejemplos y ejercicios</p>
+  </header>
+
+  <!-- Menú superior -->
+  <nav class="top" aria-label="Navegación principal">
+    <button onclick="gotoId('mcu')">MCU</button>
+    <button onclick="gotoId('mas')">MAS</button>
+    <button onclick="gotoId('resorte')">Masa-Resorte</button>
+    <button onclick="gotoId('pendulo')">Péndulo</button>
+    <button onclick="gotoId('completar')">Completar</button>
+    <button onclick="gotoId('banco')">Banco de Preguntas</button>
+    <button onclick="gotoId('bibliografia')">Bibliografía</button>
+  </nav>
+
+  <main>
+    <!-- ==================== MCU ==================== -->
+    <section id="mcu" class="card" aria-labelledby="mcu-title">
+      <h2 id="mcu-title">Movimiento Circular Uniforme (MCU)</h2>
+
+      <div class="local-nav" aria-hidden="false">
+        <button onclick="gotoId('mcu')">Ir a MCU</button>
+        <button onclick="gotoId('mas')">Ir a MAS</button>
+        <button onclick="gotoId('resorte')">Ir a Masa-Resorte</button>
+        <button onclick="gotoId('pendulo')">Ir a Péndulo</button>
+        <button onclick="gotoId('banco')">Ir a Banco de Preguntas</button>
+      </div>
+
+      <p class="lead"><strong>Definición ampliada:</strong> El MCU es el movimiento de un objeto sobre una circunferencia con rapidez (magnitud de la velocidad) constante. A pesar de que la rapidez no varía, la dirección de la velocidad sí cambia, por lo que existe aceleración.</p>
+
+      <p><strong>Origen e historia:</strong> El interés por movimientos circulares viene desde la astronomía antigua (Ptolomeo) y continuó con los estudios de Galileo sobre movimiento y con Newton, quien introdujo formalmente las fuerzas necesarias —centrípetas— para mantener un cuerpo en órbita. La combinación de cinemática angular y dinámica (F = ma) da la descripción moderna del MCU.</p>
+
+      <p><strong>Detalles, magnitudes y relaciones:</strong> Las magnitudes relevantes son: radio \(r\) (m), periodo \(T\) (s), frecuencia \(f\) (Hz), velocidad angular \(\omega\) (rad/s), velocidad tangencial \(v\) (m/s) y aceleración centrípeta \(a_c\) (m/s²). Estas magnitudes se conectan por fórmulas simples y útiles:</p>
+
+      <div class="formula">
+        <div>\(\displaystyle T=\frac{t}{n}\)</div>
+        <div style="font-size:0.9rem;color:#335;">Explicación: \(T\) = período (s), \(t\) = tiempo total medido (s), \(n\) = número de vueltas completas en ese tiempo.</div>
+      </div>
+
+      <div class="formula">
+        <div>\(\displaystyle f=\frac{1}{T}\)</div>
+        <div style="font-size:0.9rem;color:#335;">\(f\) = frecuencia (Hz), número de vueltas por segundo.</div>
+      </div>
+
+      <div class="formula">
+        <div>\(\displaystyle \omega = \frac{2\pi}{T}\)</div>
+        <div style="font-size:0.9rem;color:#335;">\(\omega\) = velocidad angular (rad/s).</div>
+      </div>
+
+      <div class="formula">
+        <div>\(\displaystyle v=\omega\,r\quad\text{o}\quad v=\frac{2\pi r}{T}\)</div>
+        <div style="font-size:0.9rem;color:#335;">\(v\) = velocidad tangencial (m/s), \(r\) = radio (m).</div>
+      </div>
+
+      <div class="formula">
+        <div>\(\displaystyle a_c=\frac{v^2}{r}=\omega^2 r\)</div>
+        <div style="font-size:0.9rem;color:#335;">\(a_c\) = aceleración centrípeta (m/s²).</div>
+      </div>
+
+      <p><strong>Casos especiales y conexiones:</strong> Si \(r\) se hace muy grande y el arco observado es pequeño, localmente el MCU se aproxima a un movimiento rectilíneo. Si \(T\) decrece (vueltas más rápidas), entonces \(\omega\) aumenta y \(a_c\) crece como \(\omega^2 r\), por lo que la fuerza centrípeta necesaria aumenta con el cuadrado de \(\omega\).</p>
+
+      <div class="example">
+        <strong>Ejemplo gráfico (resuelto):</strong><br>
+        Un rotor hace 120 vueltas en 60 s. Radio = 0.5 m.
+        <ul>
+          <li>\(T=\dfrac{t}{n}=\dfrac{60\ s}{120}=0.5\ s\).</li>
+          <li>\(\omega=\dfrac{2\pi}{T}=\dfrac{2\pi}{0.5}=4\pi\ rad/s\).</li>
+          <li>\(v=\omega r=(4\pi)(0.5)=2\pi\ m/s\approx6.283\ m/s\).</li>
+          <li>\(a_c=\omega^2 r=(4\pi)^2(0.5)= (16\pi^2)(0.5)\approx78.96\ m/s^2\).</li>
+        </ul>
+      </div>
+
+      <div class="ejercicio">
+        <strong>Ejercicio breve (auto):</strong><br>
+        ¿Qué aumenta más rápido al doblar la velocidad angular \(\omega\): la velocidad tangencial \(v\) o la aceleración centrípeta \(a_c\)? (piensa en la dependencia matemática)
+      </div>
+	<center><img src="mcu.jpeg" weidth=50% width=50%></center>
+    </section>
+
+    <!-- ==================== MAS ==================== -->
+    <section id="mas" class="card" aria-labelledby="mas-title">
+      <h2 id="mas-title">Movimiento Armónico Simple (MAS)</h2>
+
+      <div class="local-nav">
+        <button onclick="gotoId('mcu')">Ir a MCU</button>
+        <button onclick="gotoId('resorte')">Ir a Masa-Resorte</button>
+        <button onclick="gotoId('pendulo')">Ir a Péndulo</button>
+        <button onclick="gotoId('banco')">Banco de Preguntas</button>
+      </div>
+
+      <p class="lead"><strong>Definición clara:</strong> El MAS es un movimiento periódico en el que la fuerza restauradora es proporcional al desplazamiento y apunta hacia la posición de equilibrio. Esto produce oscilaciones sinusoidales en el tiempo.</p>
+
+      <p><strong>Origen e interpretación física:</strong> Observado por Galileo en péndulos y formalizado por Hooke (ley de Hooke) y por el desarrollo de la dinámica por Newton. El MAS aparece en numerosos fenómenos: vibración de cuerdas, átomos en sólidos (modelo de oscilador), circuitos eléctricos (analogía LC) y en sistemas mecánicos simples.</p>
+
+      <p><strong>Ecuación fundamental y variables:</strong></p>
+      <div class="formula">
+        <div>\(\displaystyle x(t)=A\cos(\omega t + \varphi)\)</div>
+        <div style="font-size:0.9rem;color:#335;">
+          \(x(t)\) = posición (m) en el tiempo \(t\) (s).<br>
+          \(A\) = amplitud máxima (m).<br>
+          \(\omega\) = frecuencia angular (rad/s).<br>
+          \(\varphi\) = fase inicial (rad).
+        </div>
+      </div>
+
+      <div class="formula">
+        <div>\(\displaystyle v(t)=-A\omega\sin(\omega t + \varphi)\)</div>
+        <div style="font-size:0.9rem;color:#335;">Velocidad instantánea (m/s).</div>
+      </div>
+
+      <div class="formula">
+        <div>\(\displaystyle a(t)=-A\omega^2\cos(\omega t + \varphi)=-\omega^2 x(t)\)</div>
+        <div style="font-size:0.9rem;color:#335;">Aceleración instantánea (m/s²). Observa que \(a\) es proporcional a \(-x\).</div>
+      </div>
+
+      <p><strong>Relación energía y movimiento:</strong> La energía mecánica en MAS se intercambia entre energía potencial (máxima en los extremos) y energía cinética (máxima en el paso por el equilibrio). Si no hay rozamiento, la energía total es constante.</p>
+
+      <div class="example">
+        <strong>Ejemplo gráfico (resuelto):</strong><br>
+        Masa que oscila con \(A=0.1\ m\), \(\omega=10\ rad/s\), \(\varphi=0\).
+        <ul>
+          <li>Posición en \(t=0\): \(x(0)=0.1\cos(0)=0.1\ m.\)</li>
+          <li>Velocidad en \(t=0\): \(v(0)=-0.1\cdot10\sin(0)=0\ m/s.\)</li>
+          <li>Aceleración en \(t=0\): \(a(0)=-0.1\cdot100\cos(0)=-10\ m/s^2.\)</li>
+        </ul>
+      </div>
+
+      <div class="ejercicio">
+        <strong>Ejercicio breve:</strong><br>
+        Si duplicas la amplitud \(A\) manteniendo \(\omega\) constante, ¿qué ocurre con la energía máxima del sistema? (recuerda \(E\propto A^2\) para oscilador ideal).
+      </div>
+	<center><img src="mas.jpeg" weidth=50% width=50%></center>
+    </section>
+
+    <!-- ==================== RESORTE ==================== -->
+    <section id="resorte" class="card" aria-labelledby="resorte-title">
+      <h2 id="resorte-title">Sistema Masa–Resorte</h2>
+
+      <div class="local-nav">
+        <button onclick="gotoId('mcu')">Ir a MCU</button>
+        <button onclick="gotoId('mas')">Ir a MAS</button>
+        <button onclick="gotoId('pendulo')">Ir a Péndulo</button>
+        <button onclick="gotoId('banco')">Banco de Preguntas</button>
+      </div>
+
+      <p class="lead"><strong>Qué es y por qué importa:</strong> El sistema masa–resorte es el ejemplo canónico del MAS: una masa \(m\) unida a un resorte de constante \(k\) que al desviarse de su equilibrio genera una fuerza restauradora \(F=-k x\) (Ley de Hooke).</p>
+
+      <p><strong>Aplicaciones y física práctica:</strong> Este modelo se usa para analizar suspensiones, amortiguadores (al añadir rozamiento), vibraciones en estructuras y sonidos en instrumentos. Entender \(T\) y \(\omega\) permite diseñar sistemas con frecuencias deseadas o evitar resonancia indeseada.</p>
+
+      <div class="formula">
+        <div>\(\displaystyle F=-k\,x\)</div>
+        <div style="font-size:0.9rem;color:#335;">Fuerza restauradora: \(k\) en N/m; \(x\) desplazamiento en m.</div>
+      </div>
+
+      <div class="formula">
+        <div>\(\displaystyle T=2\pi\sqrt{\frac{m}{k}}\)</div>
+        <div style="font-size:0.9rem;color:#335;">Período \(T\) en segundos. Si \(m\) aumenta, \(T\) aumenta; si \(k\) aumenta (resorte más rígido), \(T\) disminuye.</div>
+      </div>
+
+      <div class="formula">
+        <div>\(\displaystyle \omega=\sqrt{\frac{k}{m}}\)</div>
+        <div style="font-size:0.9rem;color:#335;">Frecuencia angular natural del sistema.</div>
+      </div>
+
+      <div class="example">
+        <strong>Ejemplo gráfico (resuelto):</strong><br>
+        Masa \(m=0.5\ kg\), constante \(k=200\ N/m\).
+        <ul>
+          <li>\(\displaystyle T=2\pi\sqrt{\frac{0.5}{200}}=2\pi\sqrt{0.0025}=2\pi(0.05)=0.314\ s.\)</li>
+          <li>\(\displaystyle \omega=\sqrt{\frac{200}{0.5}}=\sqrt{400}=20\ rad/s.\)</li>
+        </ul>
+      </div>
+
+      <p><strong>Nota sobre amortiguamiento y resonancia:</strong> Si añades fuerzas disipativas (amortiguamiento) el sistema decae. La resonancia ocurre cuando una excitación externa tiene frecuencia cercana a \(\omega\): la amplitud crece fuertemente a menos que haya amortiguamiento suficiente.</p>
+	<center><img src="resorte.jpeg" weidth=50% width=50%></center>
+    </section>
+
+    <!-- ==================== PENDULO ==================== -->
+    <section id="pendulo" class="card" aria-labelledby="pendulo-title">
+      <h2 id="pendulo-title">Péndulo</h2>
+
+      <div class="local-nav">
+        <button onclick="gotoId('mcu')">Ir a MCU</button>
+        <button onclick="gotoId('mas')">Ir a MAS</button>
+        <button onclick="gotoId('resorte')">Ir a Masa-Resorte</button>
+        <button onclick="gotoId('banco')">Ir a Banco de Preguntas</button>
+      </div>
+
+      <p class="lead"><strong>Definición y tipos:</strong> Un péndulo simple es una masa puntual suspendida de un hilo inextensible y sin masa. Tipos: péndulo simple (masa puntual), péndulo físico (sólido rígido oscilando), péndulo compuesto (varias masas o geometría compleja).</p>
+
+      <p><strong>Dependencias y condiciones:</strong> Para pequeñas oscilaciones (\(\theta \lesssim 15^\circ\)) el movimiento se aproxima a un MAS. El período del péndulo simple depende principalmente de la longitud \(L\) y la gravedad \(g\), pero no de la masa \(m\).</p>
+
+      <div class="formula">
+        <div>\(\displaystyle T=2\pi\sqrt{\frac{L}{g}}\)</div>
+        <div style="font-size:0.9rem;color:#335;">\(T\) = período (s), \(L\) = longitud del hilo (m), \(g\) = aceleración de la gravedad (m/s²).</div>
+      </div>
+
+      <p><strong>Ángulos y aproximaciones:</strong> Para ángulos pequeños se usa la aproximación \(\sin\theta \approx \theta\) (en radianes). Para oscilaciones grandes la fórmula anterior ya no es exacta: el período aumenta ligeramente y hay que resolver integrales elípticas o usar series para corregir \(T\).</p>
+
+      <div class="example">
+        <strong>Ejemplo gráfico (resuelto):</strong><br>
+        Péndulo de \(L=0.9\ m\) en la Tierra (\(g=9.8\ m/s^2\)):
+        <ul>
+          <li>\(\displaystyle T = 2\pi\sqrt{\tfrac{0.9}{9.8}} \approx 1.90\ s.\)</li>
+        </ul>
+      </div>
+
+      <p><strong>Aplicaciones prácticas:</strong> Relojes de péndulo, experimentos para medir \(g\), sensores de inclinación y sistemas pedagógicos para demostrar oscilaciones periódicas.</p>
+    </section>
+
+    <!-- ==================== JUEGOS DE COMPLETAR ==================== -->
+    <section id="completar" class="card" aria-labelledby="completar-title">
+      <h2 id="completar-title">Juegos de Completar (todos los temas)</h2>
+
+      <div class="local-nav">
+        <button onclick="gotoId('mcu')">MCU</button>
+        <button onclick="gotoId('mas')">MAS</button>
+        <button onclick="gotoId('resorte')">Masa-Resorte</button>
+        <button onclick="gotoId('pendulo')">Péndulo</button>
+        <button onclick="gotoId('banco')">Banco de Preguntas</button>
+      </div>
+
+      <p class="lead">Rellena cada campo con la palabra o símbolo correcto. Tienes 2 intentos por respuesta; tras el segundo intento fallido se mostrará la respuesta correcta con una breve explicación.</p>
+
+      <div class="ejercicio">
+        <p><strong>1. MCU:</strong> La fuerza que mantiene un cuerpo en trayectoria circular se llama <input id="c_resp1" type="text" placeholder="...">.</p>
+      </div>
+
+      <div class="ejercicio">
+        <p><strong>2. MAS:</strong> La variable que representa la posición en función del tiempo normalmente se escribe <input id="c_resp2" type="text" placeholder="...">(t) = A·cos(ωt+φ).</p>
+      </div>
+
+      <div class="ejercicio">
+        <p><strong>3. Masa–Resorte:</strong> El período depende de la <input id="c_resp3" type="text" placeholder="..."> y de la constante elástica k.</p>
+      </div>
+
+      <div class="ejercicio">
+        <p><strong>4. Péndulo:</strong> El período del péndulo simple depende de la longitud del <input id="c_resp4" type="text" placeholder="...">.</p>
+      </div>
+
+      <button class="btn" onclick="calificarCompletar()">Calificar respuestas</button>
+      <div id="resultadoCompletar" class="resultado" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== BANCO DE PREGUNTAS (AGRUPADO) ==================== -->
+    <section id="banco" class="card" aria-labelledby="banco-title">
+      <h2 id="banco-title">Banco de Preguntas (agrupado por tema) — 15 preguntas</h2>
+
+      <div class="local-nav">
+        <button onclick="gotoId('mcu')">MCU</button>
+        <button onclick="gotoId('mas')">MAS</button>
+        <button onclick="gotoId('resorte')">Masa-Resorte</button>
+        <button onclick="gotoId('pendulo')">Péndulo</button>
+        <button onclick="gotoId('completar')">Completar</button>
+      </div>
+
+      <!-- MCU: preguntas 1-4 -->
+      <div class="bank-section">
+        <h3>Preguntas sobre MCU</h3>
+
+        <div class="question">
+          <p><strong>1.</strong> V/F: En el MCU la rapidez (magnitud de la velocidad) permanece constante.</p>
+          <label class="option"><input type="radio" name="q1" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="q1" value="f"> Falso</label>
+        </div>
+
+        <div class="question">
+          <p><strong>2.</strong> ¿Cuál de las siguientes expresiones relaciona la velocidad tangencial \(v\) con la velocidad angular \(\omega\)?</p>
+          <label class="option"><input type="radio" name="q2" value="a"> \(v=\dfrac{\omega}{r}\)</label>
+          <label class="option"><input type="radio" name="q2" value="b"> \(v=\omega r\)</label>
+          <label class="option"><input type="radio" name="q2" value="c"> \(v=\omega + r\)</label>
+        </div>
+
+        <div class="question">
+          <p><strong>3.</strong> La aceleración centrípeta está dada por:</p>
+          <label class="option"><input type="radio" name="q3" value="a"> \(a_c=\dfrac{r^2}{v}\)</label>
+          <label class="option"><input type="radio" name="q3" value="b"> \(a_c=\dfrac{v^2}{r}\)</label>
+          <label class="option"><input type="radio" name="q3" value="c"> \(a_c=v\,r\)</label>
+        </div>
+
+        <div class="question">
+          <p><strong>4.</strong> Si el período \(T\) se reduce a la mitad, ¿cómo cambia la velocidad angular \(\omega\)?</p>
+          <label class="option"><input type="radio" name="q4" value="a"> Se reduce a la mitad</label>
+          <label class="option"><input type="radio" name="q4" value="b"> Se duplica</label>
+          <label class="option"><input type="radio" name="q4" value="c"> Permanece igual</label>
+        </div>
+      </div>
+
+      <!-- MAS: preguntas 5-8 -->
+      <div class="bank-section">
+        <h3>Preguntas sobre MAS</h3>
+
+        <div class="question">
+          <p><strong>5.</strong> La ecuación que describe la posición en MAS es:</p>
+          <label class="option"><input type="radio" name="q5" value="a"> \(x(t)=At\)</label>
+          <label class="option"><input type="radio" name="q5" value="b"> \(x(t)=A\cos(\omega t+\varphi)\)</label>
+          <label class="option"><input type="radio" name="q5" value="c"> \(x(t)=Ae^{\omega t}\)</label>
+        </div>
+
+        <div class="question">
+          <p><strong>6.</strong> V/F: En MAS, la aceleración instantánea es proporcional y opuesta al desplazamiento.</p>
+          <label class="option"><input type="radio" name="q6" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="q6" value="f"> Falso</label>
+        </div>
+
+        <div class="question">
+          <p><strong>7.</strong> Relación correcta entre periodo \(T\) y frecuencia angular \(\omega\):</p>
+          <label class="option"><input type="radio" name="q7" value="a"> \(\omega = T/2\pi\)</label>
+          <label class="option"><input type="radio" name="q7" value="b"> \(\omega = 2\pi T\)</label>
+          <label class="option"><input type="radio" name="q7" value="c"> \(\omega = \dfrac{2\pi}{T}\)</label>
+        </div>
+
+        <div class="question">
+          <p><strong>8.</strong> Si en un MAS \(\omega\) aumenta, ¿cómo afectará esto a la aceleración máxima (para la misma amplitud \(A\))?</p>
+          <label class="option"><input type="radio" name="q8" value="a"> La aceleración máxima crece proporcional a \(\omega\)</label>
+          <label class="option"><input type="radio" name="q8" value="b"> La aceleración máxima crece proporcional a \(\omega^2\)</label>
+          <label class="option"><input type="radio" name="q8" value="c"> No cambia</label>
+        </div>
+      </div>
+
+      <!-- RESORTE: preguntas 9-11 -->
+      <div class="bank-section">
+        <h3>Preguntas sobre Masa–Resorte</h3>
+
+        <div class="question">
+          <p><strong>9.</strong> V/F: La Ley de Hooke se escribe \(F=-k x\).</p>
+          <label class="option"><input type="radio" name="q9" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="q9" value="f"> Falso</label>
+        </div>
+
+        <div class="question">
+          <p><strong>10.</strong> El período de un sistema masa–resorte está dado por:</p>
+          <label class="option"><input type="radio" name="q10" value="a"> \(T=2\pi\sqrt{\dfrac{k}{m}}\)</label>
+          <label class="option"><input type="radio" name="q10" value="b"> \(T=2\pi\sqrt{\dfrac{m}{k}}\)</label>
+          <label class="option"><input type="radio" name="q10" value="c"> \(T=\dfrac{m}{k}\)</label>
+        </div>
+
+        <div class="question">
+          <p><strong>11.</strong> Si duplicas la masa \(m\) manteniendo \(k\) constante, ¿cómo cambia \(T\)?</p>
+          <label class="option"><input type="radio" name="q11" value="a"> \(T\) se reduce a la mitad</label>
+          <label class="option"><input type="radio" name="q11" value="b"> \(T\) aumenta en factor \(\sqrt{2}\)</label>
+          <label class="option"><input type="radio" name="q11" value="c"> \(T\) no cambia</label>
+        </div>
+      </div>
+
+      <!-- PÉNDULO: preguntas 12-15 -->
+      <div class="bank-section">
+        <h3>Preguntas sobre Péndulo</h3>
+
+        <div class="question">
+          <p><strong>12.</strong> V/F: El período del péndulo simple para pequeñas oscilaciones viene dado por \(T=2\pi\sqrt{\tfrac{L}{g}}\).</p>
+          <label class="option"><input type="radio" name="q12" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="q12" value="f"> Falso</label>
+        </div>
+
+        <div class="question">
+          <p><strong>13.</strong> ¿De qué depende principalmente el período de un péndulo simple en la aproximación de pequeñas oscilaciones?</p>
+          <label class="option"><input type="radio" name="q13" value="a"> De la masa</label>
+          <label class="option"><input type="radio" name="q13" value="b"> De la longitud \(L\)</label>
+          <label class="option"><input type="radio" name="q13" value="c"> De la amplitud</label>
+        </div>
+
+        <div class="question">
+          <p><strong>14.</strong> V/F: Si la amplitud del péndulo se vuelve grande (ej. \(>30^\circ\)), la fórmula \(T=2\pi\sqrt{L/g}\) sigue siendo exacta.</p>
+          <label class="option"><input type="radio" name="q14" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="q14" value="f"> Falso</label>
+        </div>
+
+        <div class="question">
+          <p><strong>15.</strong> Relación correcta entre período y frecuencia:</p>
+          <label class="option"><input type="radio" name="q15" value="a"> \(T=f\)</label>
+          <label class="option"><input type="radio" name="q15" value="b"> \(T=\dfrac{1}{f}\)</label>
+          <label class="option"><input type="radio" name="q15" value="c"> \(T=f^2\)</label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="calificarBanco()">Calificar Banco (15 preguntas)</button>
+      <div id="resultadoBanco" class="resultado" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== BIBLIOGRAFÍA ==================== -->
+    <section id="bibliografia" class="card" aria-labelledby="bib-title">
+      <h2 id="bib-title">Bibliografía y recursos (seleccionados)</h2>
+      <ul>
+        <li><a href="https://es.khanacademy.org/science/physics" target="_blank" rel="noopener">Khan Academy - Física</a></li>
+        <li><a href="https://ocw.mit.edu/courses/physics/" target="_blank" rel="noopener">MIT OpenCourseWare - Physics</a></li>
+        <li><a href="https://www.fisicalab.com" target="_blank" rel="noopener">FísicaLab - recursos y ejercicios</a></li>
+        <li><a href="https://www.universoformulas.com/fisica/" target="_blank" rel="noopener">Universo Fórmulas - compendios y fórmulas</a></li>
+      </ul>
+      <p>Si quieres, puedo también añadir imágenes SVG con diagramas (MCU, péndulo, resorte) y/o problemas resueltos paso a paso con valores distintos.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Taller Educativo — Movimiento Periódico · Hecho para estudio y práctica
+  </footer>
+
+  <script>
+    // Navegación suave a una id
+    function gotoId(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+      // marcar sección activa visualmente (se usa display block/none, but we'll just focus)
+    }
+
+    // ---------- Juego de completar: intentos por campo -----------
+    const completarIntentos = { c_resp1:0, c_resp2:0, c_resp3:0, c_resp4:0 };
+    const completarRespuestas = {
+      c_resp1: {answer:"fuerza centrípeta", explain:"Fuerza centrípeta: fuerza dirigida hacia el centro que mantiene el movimiento circular."},
+      c_resp2: {answer:"x", explain:"x(t) representa la posición como función del tiempo en MAS."},
+      c_resp3: {answer:"masa", explain:"El período T = 2π√(m/k): depende de la masa m y la constante k."},
+      c_resp4: {answer:"hilo", explain:"El período del péndulo simple depende de la longitud del hilo L; por eso la respuesta es 'hilo'."}
+    };
+
+    function calificarCompletar(){
+      let total = Object.keys(completarRespuestas).length;
+      let correct = 0;
+      for(const id in completarRespuestas){
+        const el = document.getElementById(id);
+        const val = el.value.trim().toLowerCase();
+        const correctAnswer = completarRespuestas[id].answer.toLowerCase();
+        if(val === correctAnswer){
+          el.style.borderColor = "green";
+          correct++;
+        } else {
+          // fallo
+          completarIntentos[id]++;
+          el.style.borderColor = "red";
+          if(completarIntentos[id] >= 2){
+            // mostrar respuesta correcta y explicación (no sustituir si el usuario quiere verla)
+            // set value to correct answer to make clear
+            el.value = completarRespuestas[id].answer;
+            // mostrar explicación mediante alert y también en resultado
+            alert("Respuesta correcta: " + completarRespuestas[id].answer + "\nExplicación: " + completarRespuestas[id].explain);
+            // reset contador para no repetir alert
+            completarIntentos[id] = 0;
+          }
+        }
+      }
+      const resultadoDiv = document.getElementById("resultadoCompletar");
+      resultadoDiv.textContent = `Obtuviste ${correct} de ${total} correctas.`;
+      resultadoDiv.className = correct === total ? "resultado correcto" : "resultado incorrecto";
+    }
+
+    // ---------- Banco de preguntas: calificación ----------
+    // definimos respuestas correctas basadas en las preguntas arriba (valores de los radios)
+    const bancoRespuestas = {
+      q1: "v",   // MCU rapidez constante -> Verdadero
+      q2: "b",   // v = ω r
+      q3: "b",   // ac = v^2 / r
+      q4: "b",   // si T se reduce a la mitad, ω se duplica
+      q5: "b",   // x(t) = A cos(...)
+      q6: "v",   // Verdadero
+      q7: "c",   // ω = 2π / T
+      q8: "b",   // aceleración máxima ∝ ω^2
+      q9: "v",   // Ley de Hooke Verdadero
+      q10: "b",  // T = 2π sqrt(m/k)
+      q11: "b",  // si m duplica, T * sqrt(2)
+      q12: "v",  // Verdadero
+      q13: "b",  // Depende de L
+      q14: "f",  // Falso: la fórmula deja de ser exacta para ángulos grandes
+      q15: "b"   // T = 1/f
+    };
+
+    function calificarBanco(){
+      let total = Object.keys(bancoRespuestas).length;
+      let aciertos = 0;
+      for(const q in bancoRespuestas){
+        const radios = document.getElementsByName(q);
+        let elegido = null;
+        for(const r of radios){
+          if(r.checked){
+            elegido = r.value;
+            break;
+          }
+        }
+        if(elegido === bancoRespuestas[q]) aciertos++;
+      }
+      const resDiv = document.getElementById("resultadoBanco");
+      resDiv.textContent = `Tu puntuación: ${aciertos} / ${total}`;
+      resDiv.className = aciertos === total ? "resultado correcto" : "resultado incorrecto";
+      // además, mostrar breve feedback por sección (opcional)
+      // Podríamos desglosarlo más tarde si quieres.
+    }
+
+    // Forzar MathJax to typeset dynamic content when needed (not necessary here as all LaTeX static),
+    // but keep function in case we later inject formulas.
+    function renderMath(){
+      if(window.MathJax && window.MathJax.typesetPromise){
+        MathJax.typesetPromise();
+      }
+    }
+    // Llamada inicial (por si el navegador lo necesita)
+    window.addEventListener('load', ()=>{ renderMath(); });
+  </script>
+</body>
+</html>
